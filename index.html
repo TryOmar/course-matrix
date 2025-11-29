@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Matrix</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Course Matrix</h1>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="number">55</div>
+                <div class="label">Total Courses</div>
+            </div>
+            <div class="stat-item">
+                <div class="number" id="completed-count">6</div>
+                <div class="label">Completed</div>
+            </div>
+            <div class="stat-item">
+                <div class="number">100</div>
+                <div class="label">Credit Hours</div>
+            </div>
+            <div class="stat-item">
+                <div class="number">1539</div>
+                <div class="label">Total Hours</div>
+            </div>
+        </div>
+
+        <div class="categories">
+            <div class="category">
+                <div class="category-header">
+                    <h2>ESS - Essential Software Skills</h2>
+                    <span class="category-count" id="ess-count">11 courses</span>
+                </div>
+                <div class="courses-grid" id="ess-courses"></div>
+            </div>
+
+            <div class="category">
+                <div class="category-header">
+                    <h2>SD - Software Development</h2>
+                    <span class="category-count" id="sd-count">33 courses</span>
+                </div>
+                <div class="courses-grid" id="sd-courses"></div>
+            </div>
+
+            <div class="category">
+                <div class="category-header">
+                    <h2>QA - Quality Assurance</h2>
+                    <span class="category-count" id="qa-count">1 course</span>
+                </div>
+                <div class="courses-grid" id="qa-courses"></div>
+            </div>
+
+            <div class="category">
+                <div class="category-header">
+                    <h2>BUS - Business & Professional Skills</h2>
+                    <span class="category-count" id="bus-count">6 courses</span>
+                </div>
+                <div class="courses-grid" id="bus-courses"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var courses = [
+            { code: 'ESS/OSF/100', name: 'Operating Systems Fundamentals', lec: 18, lab: 0, online: 12, total: 30, credits: 2, category: 'ess', completed: true },
+            { code: 'ESS/CNF/100', name: 'Introduction to Computer Networks & Cyber Security', lec: 21, lab: 6, online: 3, total: 30, credits: 2, category: 'ess', completed: true },
+            { code: 'ESS/AGL/200', name: 'Agile Software Development Methodologies', lec: 12, lab: 12, online: 6, total: 30, credits: 2, category: 'ess', completed: false },
+            { code: 'ESS/CST/100', name: 'Client-Side Technologies', lec: 24, lab: 24, online: 12, total: 60, credits: 4, category: 'ess', completed: true },
+            { code: 'ESS/DSA/200', name: 'Data Structures and Algorithms', lec: 12, lab: 12, online: 6, total: 30, credits: 2, category: 'ess', completed: false },
+            { code: 'ESS/DB/100', name: 'Database Fundamentals', lec: 18, lab: 12, online: 0, total: 30, credits: 2, category: 'ess', completed: true },
+            { code: 'ESS/HTML5/200', name: 'HTML5 & CSS3', lec: 9, lab: 9, online: 12, total: 30, credits: 2, category: 'ess', completed: false },
+            { code: 'ESS/IP/200', name: 'Introduction to Programming', lec: 21, lab: 21, online: 3, total: 45, credits: 3, category: 'ess', completed: false },
+            { code: 'ESS/SWE/100', name: 'Introduction to Software Engineering', lec: 18, lab: 0, online: 12, total: 30, credits: 2, category: 'ess', completed: false },
+            { code: 'ESS/OOPC/300', name: 'Object-Oriented Programming Concepts', lec: 24, lab: 24, online: 12, total: 60, credits: 4, category: 'ess', completed: true },
+            { code: 'ESS/SCE/100', name: 'Secure Coding Essencials', lec: 6, lab: 3, online: 6, total: 15, credits: 1, category: 'ess', completed: false },
+            { code: 'SD/DOPS/100', name: 'Introduction to Devops', lec: 12, lab: 0, online: 6, total: 15, credits: 1, category: 'sd', completed: false },
+            { code: 'SD/WinP/400', name: 'Visual C# .Net', lec: 36, lab: 36, online: 18, total: 90, credits: 6, category: 'sd', completed: false },
+            { code: 'SD/LNQ/500', name: 'Language Integrated Query(LINQ)', lec: 6, lab: 6, online: 3, total: 15, credits: 1, category: 'sd', completed: false },
+            { code: 'SD/EFC/600', name: 'Entity Framework 6 & Core', lec: 15, lab: 15, online: 15, total: 45, credits: 3, category: 'sd', completed: false },
+            { code: 'SD/NDP/500', name: '.Net Design Patterns', lec: 6, lab: 6, online: 3, total: 15, credits: 1, category: 'sd', completed: false },
+            { code: 'SD/AJS/300', name: 'Advanced JavaScript', lec: 9, lab: 9, online: 12, total: 30, credits: 2, category: 'sd', completed: false },
+            { code: 'SD/AdvSQLSP/200', name: 'Advanced SQL Server Programming', lec: 18, lab: 18, online: 39, total: 75, credits: 5, category: 'sd', completed: false },
+            { code: 'SD/UWP/300', name: 'Universal Windows Platform', lec: 12, lab: 12, online: 6, total: 30, credits: 2, category: 'sd', completed: false },
+            { code: 'SD/IISA/100', name: 'IIS Administration', lec: 6, lab: 0, online: 9, total: 15, credits: 1, category: 'sd', completed: true },
+            { code: 'SWE/UML/100', name: 'Object Oriented Analysis & Design using UML', lec: 9, lab: 9, online: 12, total: 30, credits: 2, category: 'sd', completed: false },
+            { code: 'SD/ASPCMVC/500', name: 'ASP.Net Core MVC', lec: 27, lab: 27, online: 6, total: 60, credits: 4, category: 'sd', completed: false },
+            { code: 'SD/ASPBLZ/300', name: 'ASP.Net Core Blazor', lec: 9, lab: 9, online: 12, total: 30, credits: 2, category: 'sd', completed: false },
+            { code: 'SD/ASPWAPI/300', name: 'ASP .Net Web APIs', lec: 9, lab: 9, online: 12, total: 30, credits: 2, category: 'sd', completed: false },
+            { code: 'SD/GRPC/300', name: 'Introduction to gRPC on .Net Core', lec: 6, lab: 6, online: 3, total: 15, credits: 1, category: 'sd', completed: false },
+            { code: 'SD/ASP-SR/400', name: 'ASP.Net SignalR', lec: 6, lab: 6, online: 3, total: 15, credits: 1, category: 'sd', completed: false },
+            { code: 'SD/IMSAZ/400', name: 'Introduction to MS - Azure', lec: 6, lab: 6, online: 18, total: 30, credits: 2, category: 'sd', completed: false },
+            { code: 'QA/UT/200', name: 'Unit Testing', lec: 6, lab: 6, online: 3, total: 15, credits: 1, category: 'qa', completed: false },
+            { code: 'SD/JQF/200', name: 'jQuery Fundamentals', lec: 6, lab: 6, online: 3, total: 15, credits: 1, category: 'sd', completed: false },
+            { code: 'SD/ANG/300', name: 'Angular Fundamentals', lec: 15, lab: 15, online: 15, total: 45, credits: 3, category: 'sd', completed: false },
+            { code: 'SD/NJSF/300', name: 'Node.js Fundamentals', lec: 15, lab: 15, online: 15, total: 45, credits: 3, category: 'sd', completed: false },
+            { code: 'SD/MDB/300', name: 'MongoDB', lec: 9, lab: 9, online: 12, total: 30, credits: 2, category: 'sd', completed: false },
+            { code: 'SD/ESNXT/300', name: 'ES.Next', lec: 9, lab: 9, online: 12, total: 30, credits: 2, category: 'sd', completed: false },
+            { code: 'SD/RWF/200', name: 'Responsive Web Fundamentals', lec: 9, lab: 9, online: 12, total: 30, credits: 2, category: 'sd', completed: false },
+            { code: 'SD/SCTRL/100', name: 'Source Control', lec: 6, lab: 6, online: 3, total: 15, credits: 1, category: 'sd', completed: false },
+            { code: 'SD/SOLIDP/200', name: 'SOLID Design Principles & Implementations', lec: 9, lab: 9, online: 12, total: 30, credits: 2, category: 'sd', completed: false },
+            { code: 'SD/PPDCRM/100', name: 'Power Platform & Dynamics 365 CE (CRM)', lec: 9, lab: 3, online: 3, total: 15, credits: 1, category: 'sd', completed: false },
+            { code: 'SD/APPDCRM/200', name: 'Advanced Power Platform & Dynamics 365 CE (CRM)', lec: 24, lab: 12, online: 24, total: 45, credits: 3, category: 'sd', completed: false },
+            { code: 'SD/PAPPS/300', name: 'Power Apps', lec: 9, lab: 6, online: 0, total: 15, credits: 1, category: 'sd', completed: false },
+            { code: 'SD/DYN/300', name: 'Dynamics 365(Sales,Customer Sevice)', lec: 6, lab: 6, online: 3, total: 15, credits: 1, category: 'sd', completed: false },
+            { code: 'SD/MSADOPS/200', name: 'Microsoft Azure DevOps', lec: 9, lab: 6, online: 0, total: 15, credits: 1, category: 'sd', completed: false },
+            { code: 'SD/MSADEV/300', name: 'Microsoft Azure Developer', lec: 9, lab: 6, online: 0, total: 15, credits: 1, category: 'sd', completed: false },
+            { code: 'SD/MSSQLBI/200', name: 'Microsoft SQL Server - Business Intelligence', lec: 9, lab: 9, online: 12, total: 30, credits: 2, category: 'sd', completed: false },
+            { code: 'SD/PPPBI/300', name: 'Power BI', lec: 12, lab: 12, online: 6, total: 30, credits: 2, category: 'sd', completed: false },
+            { code: 'SD/IntroDM/200', name: 'Introduction to Data Mining Algorithms', lec: 6, lab: 6, online: 3, total: 30, credits: 2, category: 'sd', completed: false },
+            { code: 'SD/BDHad/300', name: 'Introduction to Data Warehouse', lec: 6, lab: 6, online: 3, total: 15, credits: 1, category: 'sd', completed: false },
+            { code: 'SD/CAL/100', name: 'Elective Course (Calculus & Statistics Concepts)', lec: 6, lab: 6, online: 3, total: 15, credits: 1, category: 'sd', completed: false },
+            { code: 'BUS/CEP/100', name: 'Communication Essentials for Professionals', lec: 18, lab: 0, online: 12, total: 30, credits: 2, category: 'bus', completed: false },
+            { code: 'BUS/HIP/100', name: 'High Impact Presentations', lec: 12, lab: 0, online: 3, total: 15, credits: 1, category: 'bus', completed: false },
+            { code: 'BUS/JSS/100', name: 'Job Seeking Skills', lec: 18, lab: 0, online: 12, total: 30, credits: 2, category: 'bus', completed: false },
+            { code: 'BUS/PD/100', name: 'Professional Demeanor (Workshop)', lec: 3, lab: 0, online: 0, total: 0, credits: 0, category: 'bus', completed: false },
+            { code: 'BUS/BPRW/100', name: 'Best Practices For Remote Working (Workshop)', lec: 3, lab: 0, online: 0, total: 0, credits: 0, category: 'bus', completed: false },
+            { code: 'BUS/PTWLD/100', name: 'Progressive Teamwork and Leadership Skills (Workshop)', lec: 3, lab: 0, online: 0, total: 0, credits: 0, category: 'bus', completed: false }
+        ];
+
+        function createCourseCard(course) {
+            var card = document.createElement('div');
+            if (course.completed) {
+                card.className = 'course-card completed';
+            } else {
+                card.className = 'course-card';
+            }
+            card.innerHTML = '<div class="course-code">' + course.code + '</div>' +
+                '<div class="course-name">' + course.name + '</div>' +
+                '<div class="course-details">' +
+                '<div class="course-detail-item"><span class="course-detail-label">Lecture:</span><span>' + course.lec + 'h</span></div>' +
+                '<div class="course-detail-item"><span class="course-detail-label">Lab:</span><span>' + course.lab + 'h</span></div>' +
+                '<div class="course-detail-item"><span class="course-detail-label">Online:</span><span>' + course.online + 'h</span></div>' +
+                '<div class="course-detail-item"><span class="course-detail-label">Total:</span><span>' + course.total + 'h</span></div>' +
+                '</div>' +
+                '<div class="credit-hours">' + course.credits + ' Credit Hours</div>' +
+                '<button class="toggle-complete" onclick="toggleComplete(\'' + course.code + '\')">' +
+                (course.completed ? 'Completed' : 'Mark as Complete') +
+                '</button>';
+            return card;
+        }
+
+        function renderCourses() {
+            var essDiv = document.getElementById('ess-courses');
+            var sdDiv = document.getElementById('sd-courses');
+            var qaDiv = document.getElementById('qa-courses');
+            var busDiv = document.getElementById('bus-courses');
+
+            essDiv.innerHTML = '';
+            sdDiv.innerHTML = '';
+            qaDiv.innerHTML = '';
+            busDiv.innerHTML = '';
+
+            for (var i = 0; i < courses.length; i++) {
+                var course = courses[i];
+                var card = createCourseCard(course);
+                
+                if (course.category === 'ess') {
+                    essDiv.appendChild(card);
+                } else if (course.category === 'sd') {
+                    sdDiv.appendChild(card);
+                } else if (course.category === 'qa') {
+                    qaDiv.appendChild(card);
+                } else if (course.category === 'bus') {
+                    busDiv.appendChild(card);
+                }
+            }
+
+            var essCount = 0;
+            var sdCount = 0;
+            var qaCount = 0;
+            var busCount = 0;
+            var completedCount = 0;
+
+            for (var i = 0; i < courses.length; i++) {
+                if (courses[i].category === 'ess') essCount++;
+                if (courses[i].category === 'sd') sdCount++;
+                if (courses[i].category === 'qa') qaCount++;
+                if (courses[i].category === 'bus') busCount++;
+                if (courses[i].completed) completedCount++;
+            }
+
+            document.getElementById('ess-count').textContent = essCount + ' courses';
+            document.getElementById('sd-count').textContent = sdCount + ' courses';
+            document.getElementById('qa-count').textContent = qaCount + ' course';
+            document.getElementById('bus-count').textContent = busCount + ' courses';
+            document.getElementById('completed-count').textContent = completedCount;
+        }
+
+        function toggleComplete(code) {
+            for (var i = 0; i < courses.length; i++) {
+                if (courses[i].code === code) {
+                    courses[i].completed = !courses[i].completed;
+                    renderCourses();
+                    break;
+                }
+            }
+        }
+
+        window.onload = function() {
+            renderCourses();
+        };
+    </script>
+</body>
+</html>
+
